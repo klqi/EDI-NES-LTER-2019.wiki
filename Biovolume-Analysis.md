@@ -1,0 +1,11 @@
+To perform biovolume calculations along the transect line, a jupyter notebook ties together multiple scripts to obtain the necessary data for analysis. In order to determine total and percent biovolumes per sample, the code first filters out all biotic particles and determines the total abundance for each categorized biotic classification per sample. The biovolume data is obtained from the features files associated with each sample from the [IFCB dashboard](insert link here). Two graphs visually describing the results, biovolume concentration and total biovolume, are displayed once the calculations are completed. 
+
+When running the notebook, there will be several prompts for user inputs. The first prompt will ask for the type of dataset that is being processed and provides several options: “manual”, “automated”, or “both”. The manual and automated options only use that selected classification type for calculating concentrations. The both option uses the manual and automated classification data and can be used as a comparison. 
+
+The next prompt asks for the type analysis being performed, referring to a specific higher ranking group. The current options are “Bacillariophyceae” (Diatoms), “Dinoflagellata” (Dinoflagellates), “Haptophyta” (Haptophytes), and “other than diatoms, dinoflagellates, or haptophytes”. The selected option determines which ranking is used for analysis. 
+
+The third prompt determines whether more data are required to complete the analysis. If “n” is selected, the notebook will skip the next cell and use the current existing files. If “y” is selected or the required files do not exist, further scripts will be run through a bash script. Further detail on which scripts are being called are documented in the [workflow diagram](insert link here). 
+
+The fourth prompt determines which size class will be analyzed. The size class is determined by the Major Axis Length of the image. The entered number is used as a threshold to filter out all samples that have a Major Axis Length less than specified, only analyzing the classifications greater than or equal to the threshold. 
+
+The last prompt asks whether the output should be saved. If “y” is selected, the two graphs will be saved as .png files. 
